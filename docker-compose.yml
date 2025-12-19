@@ -1,0 +1,22 @@
+services:
+  backend: 
+    build: ./backend
+    ports: 
+      - 8000:8000
+    environment:
+      - DB_URL=${DB_URL}
+    image: backend-image
+  frontend:
+    build: 
+      context: ./frontend
+      args:
+        - VITE_API_URL=${VITE_API_URL}
+    depends_on: 
+      - backend
+    ports:
+      - 80:80
+    image: frontend-image
+
+networks:
+  default:
+    driver: bridge
