@@ -1,0 +1,24 @@
+services:
+  # Backend API Service
+  - type: web
+    name: mern-backend
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    envVars:
+      - key: DB_URL
+        sync: false
+      - key: PORT
+        value: 8000
+    healthCheckPath: /
+
+  # Frontend Web Service
+  - type: web
+    name: mern-frontend
+    runtime: docker
+    dockerfilePath: ./frontend/Dockerfile
+    dockerContext: ./frontend
+    dockerCommand: nginx -g 'daemon off;'
+    envVars:
+      - key: VITE_API_URL
+        sync: false
